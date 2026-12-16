@@ -133,10 +133,19 @@ export function Side({ title, tone = 'blue', children }: { title: string; tone?:
 /** Hidden answer for exercises. */
 export function Answer({ children }: { children: ReactNode }) {
   return (
+    <>
+    <textarea
+      rows={4}
+      placeholder="Твои ответы…"
+      aria-label="Твои ответы"
+      spellCheck={false}
+      className="my-2 block w-full rounded-lg border bg-fd-background px-3 py-2 text-sm"
+    />
     <details className="my-2 rounded-lg border px-3 py-2 [&[open]>summary]:mb-2">
       <summary className="cursor-pointer text-sm font-medium text-fd-primary select-none">Показать ответ</summary>
       {children}
     </details>
+    </>
   );
 }
 
